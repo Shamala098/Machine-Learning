@@ -1,0 +1,500 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "4b4e883c-24ec-4589-8dfb-ff4d4c506644",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Collecting scipy\n",
+      "  Using cached scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)\n",
+      "Requirement already satisfied: numpy<2.8,>=2.0.0 in /home/admin-cse/my-env/lib/python3.14/site-packages (from scipy) (2.5.5)\n",
+      "Using cached scipy-1.18.1-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)\n",
+      "Installing collected packages: scipy\n",
+      "Successfully installed scipy-1.18.1\n",
+      "Note: you may need to restart the kernel to use updated packages.\n"
+     ]
+    }
+   ],
+   "source": [
+    "pip install scipy"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "e1e7cf3e-d8b2-416c-9cb0-34199cad637d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Requirement already satisfied: numpy in /home/admin-cse/my-env/lib/python3.14/site-packages (2.5.5)\n",
+      "Requirement already satisfied: pandas in /home/admin-cse/my-env/lib/python3.14/site-packages (3.1.2)\n",
+      "Collecting matplotlib\n",
+      "  Using cached matplotlib-3.11.2-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (80 kB)\n",
+      "Collecting seaborn\n",
+      "  Using cached seaborn-0.13.2-py3-none-any.whl.metadata (5.4 kB)\n",
+      "Collecting scikit-learn\n",
+      "  Downloading scikit_learn-1.10.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)\n",
+      "Requirement already satisfied: python-dateutil>=2.9.0 in /home/admin-cse/my-env/lib/python3.14/site-packages (from pandas) (4.0.0)\n",
+      "Collecting contourpy>=1.0.1 (from matplotlib)\n",
+      "  Using cached contourpy-1.4.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)\n",
+      "Collecting cycler>=0.10 (from matplotlib)\n",
+      "  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)\n",
+      "Collecting fonttools>=4.28.2 (from matplotlib)\n",
+      "  Using cached fonttools-4.69.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)\n",
+      "Collecting kiwisolver>=1.3.1 (from matplotlib)\n",
+      "  Using cached kiwisolver-1.5.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)\n",
+      "Requirement already satisfied: packaging>=20.0 in /home/admin-cse/my-env/lib/python3.14/site-packages (from matplotlib) (26.4)\n",
+      "Collecting pillow>=9 (from matplotlib)\n",
+      "  Using cached pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)\n",
+      "Collecting pyparsing>=3 (from matplotlib)\n",
+      "  Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)\n",
+      "Requirement already satisfied: scipy>=1.12.0 in /home/admin-cse/my-env/lib/python3.14/site-packages (from scikit-learn) (1.18.1)\n",
+      "Collecting joblib>=1.4.0 (from scikit-learn)\n",
+      "  Using cached joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)\n",
+      "Collecting narwhals>=2.0.1 (from scikit-learn)\n",
+      "  Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)\n",
+      "Collecting threadpoolctl>=3.5.0 (from scikit-learn)\n",
+      "  Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)\n",
+      "Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn)\n",
+      "  Using cached cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)\n",
+      "Requirement already satisfied: tzdata in /home/admin-cse/my-env/lib/python3.14/site-packages (from python-dateutil>=2.9.0->pandas) (2026.6)\n",
+      "Using cached matplotlib-3.11.2-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (11.0 MB)\n",
+      "Using cached seaborn-0.13.2-py3-none-any.whl (294 kB)\n",
+      "Downloading scikit_learn-1.10.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.6 MB)\n",
+      "\u001b[2K   \u001b[38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m9.6/9.6 MB\u001b[0m \u001b[31m46.7 MB/s\u001b[0m eta \u001b[36m0:00:00\u001b[0m[36m0:00:01\u001b[0m\n",
+      "\u001b[?25hUsing cached contourpy-1.4.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (384 kB)\n",
+      "Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)\n",
+      "Using cached fonttools-4.69.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.6 MB)\n",
+      "Using cached joblib-1.6.0-py3-none-any.whl (306 kB)\n",
+      "Using cached cloudpickle-3.1.3-py3-none-any.whl (22 kB)\n",
+      "Using cached kiwisolver-1.5.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)\n",
+      "Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)\n",
+      "Using cached pillow-13.0.0-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)\n",
+      "Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)\n",
+      "Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)\n",
+      "Installing collected packages: threadpoolctl, pyparsing, pillow, narwhals, kiwisolver, fonttools, cycler, contourpy, cloudpickle, matplotlib, joblib, seaborn, scikit-learn\n",
+      "\u001b[2K   \u001b[38;2;114;156;31m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\u001b[0m \u001b[32m13/13\u001b[0m [scikit-learn]━━━\u001b[0m \u001b[32m12/13\u001b[0m [scikit-learn]\n",
+      "\u001b[1A\u001b[2KSuccessfully installed cloudpickle-3.1.3 contourpy-1.4.0 cycler-0.12.1 fonttools-4.69.1 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.11.2 narwhals-2.31.0 pillow-13.0.0 pyparsing-3.3.3 scikit-learn-1.10.0 seaborn-0.13.2 threadpoolctl-3.8.0\n"
+     ]
+    }
+   ],
+   "source": [
+    "!pip install numpy pandas matplotlib seaborn scikit-learn"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "c8188444-a255-4418-a796-0a38ea1564d0",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Euclidean Distance: 5.0\n"
+     ]
+    }
+   ],
+   "source": [
+    "import numpy as np\n",
+    "point1 = np.array([2, 3])\n",
+    "point2 = np.array([6, 6])\n",
+    "distance = np.sqrt(np.sum((point1 - point2)**2))\n",
+    "print(\"Euclidean Distance:\", distance)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "id": "b911eeb3-4ded-42fc-aad8-af694712c158",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Minimum value: 0\n",
+      "At x: 3\n"
+     ]
+    }
+   ],
+   "source": [
+    "from scipy import optimize\n",
+    "\n",
+    "def f(x):\n",
+    "    return (x - 3)**2\n",
+    "\n",
+    "x = (0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6)\n",
+    "\n",
+    "min_x = min(x, key=f)\n",
+    "min_value = f(min_x)\n",
+    "\n",
+    "print(\"Minimum value:\", min_value)\n",
+    "print(\"At x:\", min_x)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "46fd7a0a-5012-45b3-a052-18a9c529f0bb",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "0    90\n",
+      "1    80\n",
+      "2    60\n",
+      "3    70\n",
+      "4    90\n",
+      "dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "marks = pd.Series([90,80,60,70,90])\n",
+    "print(marks)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "id": "393357dd-ac70-4701-8e59-612a94320919",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Requirement already satisfied: pandas in /home/admin-cse/my-env/lib/python3.14/site-packages (3.1.2)\n",
+      "Requirement already satisfied: numpy>=2.3.3 in /home/admin-cse/my-env/lib/python3.14/site-packages (from pandas) (2.5.5)\n",
+      "Requirement already satisfied: python-dateutil>=2.9.0 in /home/admin-cse/my-env/lib/python3.14/site-packages (from pandas) (4.0.0)\n",
+      "Requirement already satisfied: tzdata in /home/admin-cse/my-env/lib/python3.14/site-packages (from python-dateutil>=2.9.0->pandas) (2026.6)\n",
+      "Note: you may need to restart the kernel to use updated packages.\n"
+     ]
+    }
+   ],
+   "source": [
+    "pip install pandas"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "73299880-08e7-4e15-b717-b1c1b51f1612",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "        Name  Marks  Attendance\n",
+      "0    Shamala     80          90\n",
+      "1       Teju     90          70\n",
+      "2    Hansika     60          75\n",
+      "3    Lavanya     70          67\n",
+      "4     Pavani     50          65\n",
+      "5  Keerthana     60          89\n",
+      "6   Rashmini     50          96\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "data = {\n",
+    "    'Name' : ['Shamala', 'Teju', 'Hansika','Lavanya','Pavani','Keerthana','Rashmini'],\n",
+    "    'Marks' : [80,90,60,70,50,60,50],\n",
+    "    'Attendance' : [90,70,75,67,65,89,96]\n",
+    "}\n",
+    "df = pd.DataFrame(data)\n",
+    "print(df)\n",
+    "    "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "d3eb4435-a19c-4f90-a21b-5b5848c23bf0",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "        Name  Marks  Attendance\n",
+      "0    Shamala     80          90\n",
+      "1       Teju     90          70\n",
+      "2    Hansika     60          75\n",
+      "3    Lavanya     70          67\n",
+      "4     Pavani     50          65\n",
+      "5  Keerthana     60          89\n",
+      "6   Rashmini     50          96\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "data = {\n",
+    "    'Name' : ['Shamala', 'Teju', 'Hansika','Lavanya','Pavani','Keerthana','Rashmini'],\n",
+    "    'Marks' : [80,90,60,70,50,60,50],\n",
+    "    'Attendance' : [90,70,75,67,65,89,96]\n",
+    "}\n",
+    "df = pd.DataFrame(data)\n",
+    "print(df)\n",
+    "    "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "c5ac0e16-00be-4ac7-ba6f-ca2a1d7d4e9f",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "        Name  Marks  Attendance\n",
+      "0    Shamala     80          90\n",
+      "1       Teju     90          70\n",
+      "2    Hansika     60          75\n",
+      "3    Lavanya     70          67\n",
+      "4     Pavani     50          65\n",
+      "5  Keerthana     60          89\n",
+      "6   Rashmini     50          96\n",
+      "      Name  Marks  Attendance\n",
+      "0  Shamala     80          90\n",
+      "1     Teju     90          70\n",
+      "2  Hansika     60          75\n",
+      "3  Lavanya     70          67\n",
+      "4   Pavani     50          65\n",
+      "        Name  Marks  Attendance\n",
+      "2    Hansika     60          75\n",
+      "3    Lavanya     70          67\n",
+      "4     Pavani     50          65\n",
+      "5  Keerthana     60          89\n",
+      "6   Rashmini     50          96\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "data = {\n",
+    "    'Name' : ['Shamala', 'Teju', 'Hansika','Lavanya','Pavani','Keerthana','Rashmini'],\n",
+    "    'Marks' : [80,90,60,70,50,60,50],\n",
+    "    'Attendance' : [90,70,75,67,65,89,96]\n",
+    "}\n",
+    "df = pd.DataFrame(data)\n",
+    "print(df)\n",
+    "print(df.head())\n",
+    "print(df.tail())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "id": "4264bfa1-471c-417d-b758-03d96ef38ccc",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "        Name  Marks  Attendance\n",
+      "0    Shamala     80          90\n",
+      "1       Teju     90          70\n",
+      "2    Hansika     60          75\n",
+      "3    Lavanya     70          67\n",
+      "4     Pavani     50          65\n",
+      "5  Keerthana     60          89\n",
+      "6   Rashmini     50          96\n",
+      "(7, 3)\n",
+      "Index(['Name', 'Marks', 'Attendance'], dtype='str')\n",
+      "<class 'pandas.DataFrame'>\n",
+      "RangeIndex: 7 entries, 0 to 6\n",
+      "Data columns (total 3 columns):\n",
+      " #   Column      Non-Null Count  Dtype\n",
+      "---  ------      --------------  -----\n",
+      " 0   Name        7 non-null      str  \n",
+      " 1   Marks       7 non-null      int64\n",
+      " 2   Attendance  7 non-null      int64\n",
+      "dtypes: int64(2), str(1)\n",
+      "memory usage: 300.0 bytes\n",
+      "None\n",
+      "           Marks  Attendance\n",
+      "count   7.000000    7.000000\n",
+      "mean   65.714286   78.857143\n",
+      "std    15.118579   12.562226\n",
+      "min    50.000000   65.000000\n",
+      "25%    55.000000   68.500000\n",
+      "50%    60.000000   75.000000\n",
+      "75%    75.000000   89.500000\n",
+      "max    90.000000   96.000000\n",
+      "Name          0\n",
+      "Marks         0\n",
+      "Attendance    0\n",
+      "dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "data = {\n",
+    "    'Name' : ['Shamala', 'Teju', 'Hansika','Lavanya','Pavani','Keerthana','Rashmini'],\n",
+    "    'Marks' : [80,90,60,70,50,60,50],\n",
+    "    'Attendance' : [90,70,75,67,65,89,96]\n",
+    "}\n",
+    "df = pd.DataFrame(data)\n",
+    "print(df)\n",
+    "print(df.shape)\n",
+    "print(df.columns)\n",
+    "print(df.info())\n",
+    "print(df.describe())\n",
+    "print(df.isnull().sum())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "72d1de60-af8c-4a1d-83e7-d29c49f47ad8",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "        Name  Marks  Attendance\n",
+      "2    Hansika     60          75\n",
+      "5  Keerthana     60          89\n",
+      "3    Lavanya     70          67\n",
+      "4     Pavani     50          65\n",
+      "6   Rashmini     50          96\n",
+      "0    Shamala     80          90\n",
+      "1       Teju     90          70\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(df.sort_values(by = ['Name','Marks','Attendance']))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 28,
+   "id": "129d48f9-8eff-4b53-85f2-9cc74bac598e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "   Employee_ID   Name  Age  Salary     Department\n",
+      "0          101  Rahul   25   25000             IT\n",
+      "1          102  Priya   28   35000             HR\n",
+      "2          103   Amit   30   40000          Sales\n",
+      "3          104  Sneha   26   30000             IT\n",
+      "4          105  Kiran   32   45000        Finance\n",
+      "5          106  Sunil   55   60000  Finance Asst.\n",
+      "6          107   Arun   43   90000        Manager\n",
+      "   Employee_ID   Name  Age  Salary Department\n",
+      "0          101  Rahul   25   25000         IT\n",
+      "1          102  Priya   28   35000         HR\n",
+      "2          103   Amit   30   40000      Sales\n",
+      "3          104  Sneha   26   30000         IT\n",
+      "4          105  Kiran   32   45000    Finance\n",
+      "   Employee_ID   Name  Age  Salary     Department\n",
+      "2          103   Amit   30   40000          Sales\n",
+      "3          104  Sneha   26   30000             IT\n",
+      "4          105  Kiran   32   45000        Finance\n",
+      "5          106  Sunil   55   60000  Finance Asst.\n",
+      "6          107   Arun   43   90000        Manager\n",
+      "(7, 5)\n",
+      "Index(['Employee_ID', 'Name', 'Age', 'Salary', 'Department'], dtype='str')\n",
+      "<class 'pandas.DataFrame'>\n",
+      "RangeIndex: 7 entries, 0 to 6\n",
+      "Data columns (total 5 columns):\n",
+      " #   Column       Non-Null Count  Dtype\n",
+      "---  ------       --------------  -----\n",
+      " 0   Employee_ID  7 non-null      int64\n",
+      " 1   Name         7 non-null      str  \n",
+      " 2   Age          7 non-null      int64\n",
+      " 3   Salary       7 non-null      int64\n",
+      " 4   Department   7 non-null      str  \n",
+      "dtypes: int64(3), str(2)\n",
+      "memory usage: 412.0 bytes\n",
+      "None\n",
+      "       Employee_ID        Age        Salary\n",
+      "count     7.000000   7.000000      7.000000\n",
+      "mean    104.000000  34.142857  46428.571429\n",
+      "std       2.160247  10.976165  22307.376529\n",
+      "min     101.000000  25.000000  25000.000000\n",
+      "25%     102.500000  27.000000  32500.000000\n",
+      "50%     104.000000  30.000000  40000.000000\n",
+      "75%     105.500000  37.500000  52500.000000\n",
+      "max     107.000000  55.000000  90000.000000\n",
+      "Employee_ID    0\n",
+      "Name           0\n",
+      "Age            0\n",
+      "Salary         0\n",
+      "Department     0\n",
+      "dtype: int64\n"
+     ]
+    }
+   ],
+   "source": [
+    "import pandas as pd\n",
+    "\n",
+    "df = pd.read_csv('employee.csv')\n",
+    "\n",
+    "print(df)\n",
+    "print(df.head())\n",
+    "print(df.tail())\n",
+    "print(df.shape)\n",
+    "print(df.columns)\n",
+    "print(df.info())\n",
+    "print(df.describe())\n",
+    "print(df.isnull().sum())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "a175e064-1cca-42c0-a3ca-491110cd985f",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.14.4"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
